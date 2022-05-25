@@ -8,7 +8,7 @@ Requires the override of a string caster.
 
 # Examples
 
-The following class implicitly implements `IStringCast` due to the correct implementation of `public cast string()`. `Foo` can be used in places where `IStringCast` is expected.
+Class `Foo` implicitly implements `IStringCast` due to the correct implementation of `public cast string()`. `Foo` can be used in places where `IStringCast` is expected.
 
 ```
 class Foo {
@@ -18,4 +18,15 @@ class Foo {
 
     public cast string() { return value as string + "test"; }
 }
+
+void debugLog(IStringCast value) {
+    println("Debug Log:" + value as string);
+}
+
+void main() {
+    debugLog(new Foo(1337));
+}
+
+// output:
+// Debug Log: 1337test
 ```
