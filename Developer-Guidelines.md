@@ -10,12 +10,12 @@ A method that will potentially result in an error has return type `IEnumerable<R
 
 At the very top of the method body, in case a true/false result is expected, it will specify how the bool result shall be interpreted by yielding a `ResultSense` object, e.g. `yield return ResultSense.FalseDominates`. The result sense specifies which value of potentially multiple bool results will determine the overall result of a method and what should be used as the default value.
 
-## Method structure
+### Method structure
 
 1. Specify result sense, e.g. `yield return ResultSense.FalseDominates`
 2. Return a result, e.g. `yield return Result.True` or an error, e.g. `yield return new FooError(...)`
 
-## Result sense
+### Result sense
 
 These are all possible result senses and their corresponding behavior:
 
@@ -54,3 +54,7 @@ private static IEnumerable<Result> FulfillsFunctionOverride(FunctionType prototy
     }
 }
 ```
+
+## How to handle results and errors
+
+Extension methods for result processing can be found in `ResultExtensions.cs`.
