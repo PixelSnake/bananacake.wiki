@@ -14,7 +14,7 @@ Class `Foo` implicitly implements `IStringCast` due to the correct implementatio
 class Foo {
     int value;
 
-    public Foo(this.value) {}
+    public Foo(this.value);
 
     public cast string() { return value as string + "test"; }
 }
